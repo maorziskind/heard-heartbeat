@@ -15,7 +15,8 @@ jobs:
       - name: Tick Heard
         env:
           CRON_SECRET: ${{ secrets.CRON_SECRET }}
-        run: curl --fail --silent --show-error --max-time 300 -H "Authorization: Bearer $CRON_SECRET" https://heardreplies.app/api/cron/tick
+        run: |
+          curl --fail --silent --show-error --max-time 300 -H "Authorization: Bearer $CRON_SECRET" https://heardreplies.app/api/cron/tick
       - name: Keep the schedule alive
         if: github.event.schedule == '0 12 1 * *'
         uses: actions/checkout@v4
